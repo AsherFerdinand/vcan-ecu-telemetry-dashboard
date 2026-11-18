@@ -29,6 +29,9 @@ elif page=='Frame Laboratory':frame_lab()
 elif page=='Virtual CAN Network':network_lab()
 elif page=='Fault Investigation':fault_lab()
 elif page=='Learn CAN':learn_can()
+elif page=='Diagnostics':
+    from can_lab.diagnostics_dashboard import render_diagnostics
+    render_diagnostics()
 else:
     st.caption('Current data workflow: '+source+' · Change it in the Existing data workflows menu above.')
     from can_lab.telemetry_dashboard import render_data_workspace

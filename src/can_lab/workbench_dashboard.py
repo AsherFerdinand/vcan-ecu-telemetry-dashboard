@@ -8,7 +8,7 @@ from .workbench import (EXAMPLE_ID,EXAMPLE_PAYLOAD,Node,teaching_database,
                         decode_teaching_frame,network,fault_findings)
 from .learning import FAQ,QUESTIONS,score_quiz
 
-PAGES=['Overview','Frame Laboratory','Virtual CAN Network','Fault Investigation','Vehicle data','Learn CAN']
+PAGES=['Overview','Frame Laboratory','Virtual CAN Network','Fault Investigation','Vehicle data','Learn CAN','Diagnostics']
 
 
 def open_page(page,source=None):

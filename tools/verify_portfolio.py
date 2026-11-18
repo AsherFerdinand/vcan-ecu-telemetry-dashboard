@@ -32,7 +32,26 @@ def verify(directory,extract=None):
             assert abs(elapsed/1000-asset['duration_s'])<.001
         total+=len(data)
         print(f"{path.name}: {asset['width']}×{asset['height']}, {asset['frames']} frames, {elapsed/1000:.2f} s, {len(data)/1_000_000:.2f} MB")
+    if (directory/'diagnostics-v050.json').exists():verify_diagnostics(directory)
     print(f'Total GIF size: {total/1_000_000:.2f} MB; every frame decoded; hashes and timing verified.')
+
+
+def verify_diagnostics(directory):
+    manifest=json.loads((directory/'diagnostics-v050.json').read_text())
+    for key,folder in [('gif',directory),('screenshot',directory.parent/'images')]:
+        asset=manifest[key];path=folder/asset['name'];data=path.read_bytes()
+        assert len(data)==asset['bytes'] and hashlib.sha256(data).hexdigest()==asset['sha256']
+        with Image.open(path) as image:
+            if key=='gif':
+                assert image.format=='GIF' and image.n_frames==manifest['gif_frames']
+                elapsed=0
+                for index in range(image.n_frames):
+                    image.seek(index);image.load();delay=image.info.get('duration',0)
+                    assert delay>0;elapsed+=delay
+                assert elapsed==manifest['gif_duration_ms']
+            else:assert image.format=='JPEG';image.load()
+        from can_lab.artifacts import format_size
+        print(f"{path.name}: decoded and hash verified, {format_size(len(data))}")
 
 
 if __name__=='__main__':
