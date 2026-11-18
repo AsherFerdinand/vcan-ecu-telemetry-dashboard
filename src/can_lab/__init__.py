@@ -2,4 +2,4 @@
 
 Import the telemetry module directly for consumers that do not use CAN.
 """
-__version__ = "0.4.8"
+__version__ = "0.5.0"

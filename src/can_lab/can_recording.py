@@ -94,7 +94,7 @@ def hash_stream(stream,limit):
 
 
 def _definition(message):
-    return {'name':message.name,'length':message.length,'frame_id':message.frame_id,
+    return {'name':message.name,'length':message.length,'frame_id':message.frame_id,'cycle_time_ms':message.cycle_time,'transmitters':list(message.senders),
             'signals':{s.name:{'start_bit':s.start,'length':s.length,'byte_order':s.byte_order,
                 'signed':s.is_signed,'scale':s.scale,'offset':s.offset,'unit':s.unit,
                 'minimum':s.minimum,'maximum':s.maximum} for s in message.signals}}
