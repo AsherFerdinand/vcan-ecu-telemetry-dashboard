@@ -1,0 +1,1292 @@
+{
+  "schema": "vcan-diagnostics-benchmark-1",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "cpu_count": 5,
+    "scope": "Linux container measurements, not Windows performance"
+  },
+  "measurements": [
+    {
+      "signal_observations": 10000,
+      "raw_can_frames": 0,
+      "extracted_feature_rows": 10000,
+      "eligible_evaluation_rows": 9969,
+      "generation_seconds": 0.0034455960001196217,
+      "pipeline_seconds": 0.9808524659999875,
+      "feature_seconds": 0.026384070999938558,
+      "engineering_and_statistical_seconds": 0.002703409000105239,
+      "engineering_seconds": 0.00010630100018715893,
+      "statistical_seconds": 0.0024974500001917477,
+      "ml_feature_seconds": 0.002862717999960296,
+      "ml_training_seconds": 0.15147180600001775,
+      "ml_inference_seconds": 0.02774667300013789,
+      "peak_process_rss_bytes": 177766400,
+      "diagnostic_events": 289,
+      "training_rows": 9995
+    },
+    {
+      "signal_observations": 100000,
+      "raw_can_frames": 0,
+      "extracted_feature_rows": 100000,
+      "eligible_evaluation_rows": 99969,
+      "generation_seconds": 0.023181969000006575,
+      "pipeline_seconds": 1.349553720999893,
+      "feature_seconds": 0.1936858219999067,
+      "engineering_and_statistical_seconds": 0.020992262999925515,
+      "engineering_seconds": 0.0010428289997435058,
+      "statistical_seconds": 0.019276108999974895,
+      "ml_feature_seconds": 0.028243068000165295,
+      "ml_training_seconds": 0.15295486399986657,
+      "ml_inference_seconds": 0.1942963509998208,
+      "peak_process_rss_bytes": 201211904,
+      "diagnostic_events": 2903,
+      "training_rows": 9995
+    },
+    {
+      "signal_observations": 1000000,
+      "raw_can_frames": 0,
+      "extracted_feature_rows": 1000000,
+      "eligible_evaluation_rows": 999969,
+      "generation_seconds": 0.817803473999902,
+      "pipeline_seconds": 5.3634591370000635,
+      "feature_seconds": 1.815489628000023,
+      "engineering_and_statistical_seconds": 0.3383917379999275,
+      "engineering_seconds": 0.0038645569998152496,
+      "statistical_seconds": 0.329008081999973,
+      "ml_feature_seconds": 0.07330825100007132,
+      "ml_training_seconds": 0.1335332059998109,
+      "ml_inference_seconds": 1.8447642549999728,
+      "peak_process_rss_bytes": 425086976,
+      "diagnostic_events": 28976,
+      "training_rows": 9995
+    }
+  ],
+  "comparisons": {
+    "nominal": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.004212572999904296,
+        "training_seconds": 0.17395973800012143,
+        "inference_seconds": 0.04493382999999085
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 0,
+            "fp": 893,
+            "tn": 9076,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.08957769084160899
+          },
+          "event": {
+            "tp": 0,
+            "fp": 64,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 0,
+            "fp": 1021,
+            "tn": 8948,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.10241749423211957
+          },
+          "event": {
+            "tp": 0,
+            "fp": 64,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 0,
+            "fp": 96,
+            "tn": 9873,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.009629852542882938
+          },
+          "event": {
+            "tp": 0,
+            "fp": 96,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.029161963999968066,
+        "engineering_and_statistical_seconds": 0.04062048400010099,
+        "engineering_seconds": 0.038231766000080825,
+        "statistical_seconds": 0.0022620170000209328
+      },
+      "injection": []
+    },
+    "spike": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.0018700549999266514,
+        "training_seconds": 0.15406096199990316,
+        "inference_seconds": 0.0343991710001319
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 961,
+            "fp": 797,
+            "tn": 8172,
+            "fn": 39,
+            "precision": 0.5466439135381115,
+            "recall": 0.961,
+            "f1": 0.696881798404641,
+            "false_positive_rate": 0.08886163451889843
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 4,
+            "latencies_s": [
+              0.0
+            ],
+            "mean_latency_s": 0.0
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 128,
+            "fp": 923,
+            "tn": 8046,
+            "fn": 872,
+            "precision": 0.12178877259752617,
+            "recall": 0.128,
+            "f1": 0.12481716235982447,
+            "false_positive_rate": 0.10291002341398149
+          },
+          "event": {
+            "tp": 1,
+            "fp": 58,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.01694915254237288,
+            "recall": 1.0,
+            "f1": 0.03333333333333333,
+            "false_positive_rate": null,
+            "duplicate_alarms": 7,
+            "latencies_s": [
+              0.0
+            ],
+            "mean_latency_s": 0.0
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 14,
+            "fp": 86,
+            "tn": 8883,
+            "fn": 986,
+            "precision": 0.14,
+            "recall": 0.014,
+            "f1": 0.025454545454545455,
+            "false_positive_rate": 0.009588582896643995
+          },
+          "event": {
+            "tp": 1,
+            "fp": 86,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.011494252873563218,
+            "recall": 1.0,
+            "f1": 0.022727272727272728,
+            "false_positive_rate": null,
+            "duplicate_alarms": 13,
+            "latencies_s": [
+              17.5
+            ],
+            "mean_latency_s": 17.5
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.04056898699991507,
+        "engineering_and_statistical_seconds": 0.04909894299998996,
+        "engineering_seconds": 0.04386749000013879,
+        "statistical_seconds": 0.005112222999969163
+      },
+      "injection": [
+        {
+          "kind": "spike",
+          "start_s": 400.0,
+          "duration_s": 100.0,
+          "magnitude": 80,
+          "seed": 42,
+          "signal": "speed_kmh",
+          "frame_id": null,
+          "end_s": 500.0,
+          "origin": "synthetic injection"
+        }
+      ]
+    },
+    "drift": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.003393416000108118,
+        "training_seconds": 0.20300380499998028,
+        "inference_seconds": 0.03905737299987777
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 425,
+            "fp": 797,
+            "tn": 8172,
+            "fn": 575,
+            "precision": 0.34779050736497547,
+            "recall": 0.425,
+            "f1": 0.38253825382538253,
+            "false_positive_rate": 0.08886163451889843
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 4,
+            "latencies_s": [
+              15.100000000000023
+            ],
+            "mean_latency_s": 15.100000000000023
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 0,
+            "fp": 922,
+            "tn": 8047,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.10279852826402051
+          },
+          "event": {
+            "tp": 0,
+            "fp": 58,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 8,
+            "fp": 86,
+            "tn": 8883,
+            "fn": 992,
+            "precision": 0.0851063829787234,
+            "recall": 0.008,
+            "f1": 0.014625228519195612,
+            "false_positive_rate": 0.009588582896643995
+          },
+          "event": {
+            "tp": 1,
+            "fp": 86,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.011494252873563218,
+            "recall": 1.0,
+            "f1": 0.022727272727272728,
+            "false_positive_rate": null,
+            "duplicate_alarms": 7,
+            "latencies_s": [
+              18.400000000000034
+            ],
+            "mean_latency_s": 18.400000000000034
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.030029243999933897,
+        "engineering_and_statistical_seconds": 0.06758932599996115,
+        "engineering_seconds": 0.0588608010000371,
+        "statistical_seconds": 0.008592591000024186
+      },
+      "injection": [
+        {
+          "kind": "drift",
+          "start_s": 400.0,
+          "duration_s": 100.0,
+          "magnitude": 80,
+          "seed": 42,
+          "signal": "speed_kmh",
+          "frame_id": null,
+          "end_s": 500.0,
+          "origin": "synthetic injection"
+        }
+      ]
+    },
+    "noise": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.003506156999947052,
+        "training_seconds": 0.18829865899988363,
+        "inference_seconds": 0.038264554999841494
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 842,
+            "fp": 797,
+            "tn": 8172,
+            "fn": 158,
+            "precision": 0.5137278828553996,
+            "recall": 0.842,
+            "f1": 0.6381205001894658,
+            "false_positive_rate": 0.08886163451889843
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 132,
+            "latencies_s": [
+              0.0
+            ],
+            "mean_latency_s": 0.0
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 12,
+            "fp": 909,
+            "tn": 8060,
+            "fn": 988,
+            "precision": 0.013029315960912053,
+            "recall": 0.012,
+            "f1": 0.012493492972410203,
+            "false_positive_rate": 0.10134909131452782
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 7,
+            "latencies_s": [
+              0.10000000000002274
+            ],
+            "mean_latency_s": 0.10000000000002274
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 0,
+            "fp": 86,
+            "tn": 8883,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.009588582896643995
+          },
+          "event": {
+            "tp": 0,
+            "fp": 86,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.03189525299990237,
+        "engineering_and_statistical_seconds": 0.0569711160001134,
+        "engineering_seconds": 0.052645651999910115,
+        "statistical_seconds": 0.004155688000082591
+      },
+      "injection": [
+        {
+          "kind": "noise",
+          "start_s": 400.0,
+          "duration_s": 100.0,
+          "magnitude": 15,
+          "seed": 42,
+          "signal": "speed_kmh",
+          "frame_id": null,
+          "end_s": 500.0,
+          "origin": "synthetic injection"
+        }
+      ]
+    },
+    "frozen": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.00649301899989041,
+        "training_seconds": 0.2254706940000233,
+        "inference_seconds": 0.038015991000065696
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 996,
+            "fp": 797,
+            "tn": 8172,
+            "fn": 4,
+            "precision": 0.5554935861684328,
+            "recall": 0.996,
+            "f1": 0.7132116004296455,
+            "false_positive_rate": 0.08886163451889843
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [
+              0.4000000000000341
+            ],
+            "mean_latency_s": 0.4000000000000341
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 0,
+            "fp": 925,
+            "tn": 8044,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.10313301371390345
+          },
+          "event": {
+            "tp": 0,
+            "fp": 58,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 0,
+            "fp": 87,
+            "tn": 8882,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.009700078046604972
+          },
+          "event": {
+            "tp": 0,
+            "fp": 87,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.04261526799996318,
+        "engineering_and_statistical_seconds": 0.06011328199997479,
+        "engineering_seconds": 0.054130984000266835,
+        "statistical_seconds": 0.005691398999942976
+      },
+      "injection": [
+        {
+          "kind": "frozen",
+          "start_s": 400.0,
+          "duration_s": 100.0,
+          "magnitude": 15,
+          "seed": 42,
+          "signal": "speed_kmh",
+          "frame_id": null,
+          "end_s": 500.0,
+          "origin": "synthetic injection"
+        }
+      ]
+    },
+    "missing": {
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": 1,
+          "variation_expected": true,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "synthetic-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "synthetic-evaluation",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1,
+          "modified": "synthetic fault injection"
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.007374239999990095,
+        "training_seconds": 0.2370530929999859,
+        "inference_seconds": 0.028389838000066447
+      },
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 1000,
+            "fp": 796,
+            "tn": 8173,
+            "fn": 0,
+            "precision": 0.5567928730512249,
+            "recall": 1.0,
+            "f1": 0.7153075822603719,
+            "false_positive_rate": 0.08875013936893746
+          },
+          "event": {
+            "tp": 1,
+            "fp": 57,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.017241379310344827,
+            "recall": 1.0,
+            "f1": 0.03389830508474576,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [
+              0.0
+            ],
+            "mean_latency_s": 0.0
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 0,
+            "fp": 909,
+            "tn": 8060,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.10134909131452782
+          },
+          "event": {
+            "tp": 0,
+            "fp": 57,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 0,
+            "fp": 86,
+            "tn": 8883,
+            "fn": 1000,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": 0.009588582896643995
+          },
+          "event": {
+            "tp": 0,
+            "fp": 86,
+            "tn": null,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "timings": {
+        "feature_seconds": 0.02824698300014461,
+        "engineering_and_statistical_seconds": 0.047556687999986025,
+        "engineering_seconds": 0.04460927599984643,
+        "statistical_seconds": 0.0028305059997819626
+      },
+      "injection": [
+        {
+          "kind": "missing",
+          "start_s": 400.0,
+          "duration_s": 100.0,
+          "magnitude": 15,
+          "seed": 42,
+          "signal": "speed_kmh",
+          "frame_id": null,
+          "end_s": 500.0,
+          "origin": "synthetic injection"
+        }
+      ]
+    },
+    "legitimate_transition": {
+      "evaluation": {
+        "engineering": {
+          "sample": {
+            "tp": 0,
+            "fp": 1,
+            "tn": 9968,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.00010031096398836393
+          },
+          "event": {
+            "tp": 0,
+            "fp": 1,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "statistical": {
+          "sample": {
+            "tp": 0,
+            "fp": 1021,
+            "tn": 8948,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.10241749423211957
+          },
+          "event": {
+            "tp": 0,
+            "fp": 64,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        },
+        "isolation_forest": {
+          "sample": {
+            "tp": 0,
+            "fp": 151,
+            "tn": 9818,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": 0.015146955562242954
+          },
+          "event": {
+            "tp": 0,
+            "fp": 151,
+            "tn": null,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0,
+            "false_positive_rate": null,
+            "duplicate_alarms": 0,
+            "latencies_s": [],
+            "mean_latency_s": null
+          },
+          "universe_rows": 9969,
+          "policy": "Finite-time selected rows; missing numeric measurements remain in universe. Half-open injected intervals; overlapping faults merged. One alarm matches at most one fault; repeated matches counted separately, not additional TP. Event TN/FPR undefined."
+        }
+      },
+      "configuration": {
+        "signal": "speed_kmh",
+        "unit": "km/h",
+        "frame_id": null,
+        "signal_config": {
+          "minimum": 0,
+          "maximum": 110,
+          "max_rate_per_s": 40,
+          "window": 31,
+          "z_threshold": 4.0,
+          "mad_threshold": 6.0,
+          "iqr_factor": 3.0,
+          "scale_floor": 0.1,
+          "gap_s": 5.0,
+          "frozen_s": null,
+          "variation_expected": false,
+          "frozen_tolerance": 0.0
+        },
+        "timing_config": {
+          "missing_factor": 2.5,
+          "burst_factor": 0.5,
+          "jitter_tolerance_s": 0.02,
+          "resolution_s": 0.001
+        },
+        "periods_s": null,
+        "ecu_mapping": null
+      },
+      "timings": {
+        "feature_seconds": 0.02303321599993069,
+        "engineering_and_statistical_seconds": 0.002595580999923186,
+        "engineering_seconds": 0.0002684250000584143,
+        "statistical_seconds": 0.0022379509998700087
+      },
+      "ml": {
+        "library": "scikit-learn",
+        "library_version": "1.9.1",
+        "configuration": {
+          "features": [
+            "magnitude",
+            "rate",
+            "std",
+            "interarrival_s"
+          ],
+          "seed": 42,
+          "trees": 100,
+          "max_training_rows": 10000,
+          "threshold": null,
+          "nominal_quantile": 0.01
+        },
+        "training_source": {
+          "source_id": "transition-training",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "evaluation_source": {
+          "source_id": "legitimate-step",
+          "selection": "nominal",
+          "origin": "original simulator equation; signal-only synthetic fixture",
+          "period_s": 0.1
+        },
+        "decision_threshold": -0.13938569937842604,
+        "threshold_source": "nominal training-score quantile (in-sample calibration)",
+        "training_rows": 9995,
+        "training_index_first": 5,
+        "training_index_last": 9999,
+        "imputer_medians": [
+          64.0,
+          0.0,
+          4.378074213504163,
+          0.10000000000002274
+        ],
+        "window_policy": "partitions split before independent causal feature extraction; five-row warm-up excluded",
+        "feature_seconds": 0.002063227000007828,
+        "training_seconds": 0.13750409500016758,
+        "inference_seconds": 0.02716981499997928
+      }
+    }
+  },
+  "memory_method": "Fresh subprocess process high-water RSS including interpreter, imports, data, features, model and events; not incremental allocation."
+}

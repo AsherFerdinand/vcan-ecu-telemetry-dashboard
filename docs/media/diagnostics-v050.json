@@ -1,0 +1,30 @@
+{
+  "schema": "vcan-diagnostics-capture-1",
+  "application_version": "0.5.0",
+  "capture": "Actual headless Chromium Streamlit interactions, unmodified UI. Light theme. Synthetic spike, engineering bounds enabled.",
+  "raw_video": {
+    "name": "page@d73857d5324e01665c69bf758429f0e5.webm",
+    "bytes": 1069782,
+    "sha256": "3f85bb9bf9a8ce553686c6923503ea1646b021dd80e089278f9c412b2e00978a"
+  },
+  "screenshot": {
+    "name": "diagnostics-v050.jpg",
+    "bytes": 79992,
+    "sha256": "ce1ca003cc5eef30f55ad894fd3df11f7b15ed18f1462e4e622b425cb939de2f"
+  },
+  "gif": {
+    "name": "diagnostics-v050.gif",
+    "bytes": 903693,
+    "sha256": "93a0358f47d101bee0264e81ab56711374c5a78476742958fc08608edfc97894"
+  },
+  "gif_frames": 54,
+  "gif_duration_ms": 9000,
+  "trim_start_s": 3.16,
+  "viewport": {
+    "width": 1120,
+    "height": 960
+  },
+  "git_revision": "eb674d588680b58c4bc752d22f03eadfcebb58a5",
+  "working_tree_at_capture": "application and recorder committed; documentation and evidence pending",
+  "browser_errors": []
+}

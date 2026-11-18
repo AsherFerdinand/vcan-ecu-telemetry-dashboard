@@ -1022,3 +1022,62 @@ execution are rejected at CONNECT with HTTP 403 Forbidden, including an escalate
 attempt; `gh` also cannot establish valid authentication. Consequently PR creation,
 required checks/branch protection and a GitHub-supported merge cannot yet be
 verified. Main must remain unchanged until that authenticated workflow succeeds.
+
+# v0.5.0 intelligent diagnostics validation
+
+Executed 18 November 2026, Linux x86_64, Python 3.12.14. Started from merged
+v0.4.8 main `cfea14e99cc50534666de2ca99c471edc20d3805`, with a clean working tree.
+Implementation is on `feat/vcan-v0.5-intelligent-diagnostics`; main is unchanged.
+
+- **Before implementation: 375 passed, 1 skipped.** After implementation:
+  **424 passed, 1 skipped**. No existing tests were removed or weakened.
+  New coverage includes independent timing vectors, resolution/ordering/DLC/unknown
+  IDs, causal rolling mathematics, gaps, spikes/drift/frozen/steady/missing values,
+  deterministic faults and ML, explicit nominal selection, partition/feature
+  separation, calibration independence, sample/event/slot metrics, strict JSON/CSV,
+  sparse optional samples, existing import adapters and native dashboard flows.
+- `pip check`: no broken requirements. Editable and installed-wheel versions both
+  report 0.5.0. Wheel built successfully; installed outside the checkout with
+  dependencies reused, then packaged DBC byte vector and ML investigation passed.
+  No new lint/type-check configuration exists; configured CI checks, Python
+  compilation and `git diff --check` were run.
+- Original virtual CAN demo: **20 decoded samples, zero flagged**. Full tests
+  retain CAN/DBC, replay, arbitration/physical teaching calculations, workbook,
+  engineering and export regressions. Existing synthetic workbook analysis and
+  engineering report/feature export commands also completed successfully.
+- New CLI smoke checks: canonical CSV, original synthetic candump, explicit raw
+  CAN/DBC `0x120/VehicleSpeed`, profiled generated workbook and Recording JSON.
+  Automated tests also cover annotated CSV and explicit table-profile conversion.
+  Unlabelled imports correctly omit accuracy. File SHA-256 provenance and exclusive
+  output creation are tested. No source file is changed by analysis/injection.
+- Streamlit startup and health endpoint returned `ok`. Actual Chromium interactions
+  exercised Run, signal investigation, comparison and event timeline without page
+  errors or Streamlit exceptions. New AppTests verify retained computations,
+  raw DBC signal selection and a virtual CAN burst scenario.
+- Actual JPEG **79.99 KB** and nine-second GIF **903.69 KB**, 54 frames, captured
+  from committed application/recorder revision `eb674d5`. All frames decode; sizes,
+  hashes and durations verify against the capture manifest. The existing three
+  portfolio GIFs also retain their verified hashes/frames/timings. Raw videos stay
+  external. Local Markdown links/headings and media targets pass verification.
+- Full pipeline synthetic scaling: 10,000 rows **0.98 s / 177.77 MB** peak process
+  RSS; 100,000 **1.35 s / 201.21 MB**; 1,000,000 **5.36 s / 425.09 MB**. These are
+  decoded signal observations/feature rows, **zero raw CAN frames**. Linux process
+  RSS includes imports/data/model/events; export/UI time is excluded. Exact memory
+  counts, feature/fit/inference times and all confusion matrices are in
+  [measurement evidence](evidence/diagnostics-v050.json).
+- Engineering thresholds outperform this IF configuration on every injected fault
+  category by F1. Nominal-calibrated IF FPR is 0.96%, but spike recall is only 1.4%
+  and drift recall 0.8%. Aggressive frozen assumptions produce engineering false
+  alarms on genuine synthetic plateaus; the UI defaults that rule off. Statistical
+  windows adapt to slow drift. Results and failure modes are reported, not tuned
+  away using the evaluation labels. See [methods and results](intelligent_diagnostics.md).
+
+The workspace scan found no real vehicle workbook/raw research inputs; only a
+previously generated ignored synthetic workbook was present. `VCAN_KUKSA_DIR`
+is unset, so the optional hash-pinned external integration remains skipped.
+Historical KUKSA/SCUT findings are retained as historical evidence, not a new real
+accuracy claim. Hardware SocketCAN, native Windows performance/accessibility,
+independent physical references, terminal-dropout horizons and labelled real-session
+validation remain unresolved. No research dataset, raw video or model binary is
+included in the change. Remote CI/PR publication status is reported separately
+when the feature branch is pushed; no merge is authorised for this milestone.

@@ -11,7 +11,7 @@ behaviour. Company inspirations in [Workflows](WORKFLOWS.md) are not affiliation
 | v0.4.5 | Interactive workbench implemented | Offline teaching experiments, quiz and existing data workflows; independent physical evidence remains pending |
 | v0.4.6 | Visual studio implemented | Standard frame/CRC, wired-AND identifier arbitration, ideal differential illustration, bounded event-driven topology |
 | v0.4.7 | Automotive visual experience implemented | Native themes, inline card illustrations, path-driven broadcast visualization and passive safety/local sensors |
-| v0.5 | Planned | Measured event/anomaly detection performance |
+| v0.5 | Implemented for synthetic review | Measured event/anomaly detection performance |
 | v0.6 | Planned | Chronological held-out forecasting evaluation |
 | v0.7 | Planned | Logged, human-reviewed AI tool orchestration compared with scripted automation |
 | v0.8 | Optional research track | Measured delivery/recovery properties of a connected prototype |
@@ -89,9 +89,11 @@ Native Windows browser validation and human accessibility review remain needed.
 
 ## v0.5 — Automated event and anomaly detection
 
-Planned. Begin with engineering rules, statistical baselines, message timing,
-missing/unexpected frames and signal discontinuities. Existing v0.3 screening
-heuristics are useful inputs, not an already evaluated anomaly detector.
+Implemented in the v0.5 review branch: engineering rules, statistical baselines, message timing,
+missing/unexpected frames, signal discontinuities and nominal-only Isolation Forest.
+Synthetic sample/event metrics and Linux scaling measurements are recorded in
+[Intelligent diagnostics](intelligent_diagnostics.md). Real labelled-session accuracy
+and deployable detector performance remain unestablished.
 
 Acceptance criteria: define event labels, ground truth and unit/time assumptions;
 separate tuning and evaluation recordings; compare baseline/rule variants;
@@ -142,7 +144,8 @@ no implied CAN FD/Ethernet/cloud support from a conceptual diagram.
 
 ## Scope and progression
 
-The v0.4 foundation is implemented; its real-data gate and v0.5–v0.8 remain outstanding. Keep
+The v0.4 foundation is implemented; independent physical references and the v0.6–v0.8 gates remain outstanding;
+v0.5 has synthetic evaluation evidence and still needs real labelled-session validation. Keep
 experimental models/agents/transport optional and separately evaluated. A claimed
 milestone needs its evidence gate, reproducibility instructions and limitations,
 not just a diagram, function name, library import or attractive dashboard.

@@ -1,6 +1,6 @@
 # VCAN
 
-### Automotive CAN Engineering Studio · v0.4.8
+### Automotive CAN Engineering Studio · v0.5.0
 
 **Trace a CAN measurement from differential signalling to decoded telemetry—and inspect the evidence behind it.**
 
@@ -58,12 +58,34 @@ bit 2, and **0x120 wins**. Losing arbitration is normal, not a communication err
 | Controlled diagnostics | Known synthetic silence, jitter and signal-step injections; thresholds and findings retain original event references |
 | Recorded data | Configurable supported candump/DBC investigation, frame provenance, sparse Recording adapter, canonical CSV/JSON and profiled Excel |
 | EV engineering | Separate physical/metadata/time/missingness screening; candidate operating states, qualified signed energy, cell indicators, replay and requested reports |
+| Intelligent diagnostics | Arrival timing, explicit engineering limits, causal z/MAD/IQR, nominal-trained Isolation Forest, reproducible faults, labelled evaluation and evidence exports |
 | Learning | 20 practical FAQ topics and a local, explained beginner/intermediate knowledge check |
 
 Native **Light/Dark** appearance is available through the ⋮ menu. Use
 **Appearance → Apply appearance** to synchronize custom visuals. Existing imports,
 telemetry diagnostics and reports remain under **Vehicle Data → Existing data workflows**.
 [Workbench guide](docs/workbench.md).
+
+## Intelligent diagnostics · v0.5
+
+Open **Diagnostics** for CAN timing, signal evidence, a fault-injection laboratory,
+event timeline and comparison of engineering rules, rolling statistics and
+Isolation Forest. Existing imported CAN and decoded workbook paths are reused.
+Findings are candidates; synthetic accuracy does not establish vehicle accuracy.
+
+Measured on Linux: **1,000,000 synthetic signal observations in 5.36 s**, peak
+process RSS **425.09 MB** (zero raw CAN frames). Engineering rules outperform the
+ML experiment on the tested faults; calibrated IF has low recall. Full metrics,
+assumptions, genuine UI capture and reproducible commands:
+[Diagnostics engineering record](docs/intelligent_diagnostics.md).
+
+```bash
+python -m can_lab.intelligence experiment --count 10000 --kind spike --output-prefix outputs/diagnostic-spike
+```
+
+This v0.5 development branch is a review candidate. To try it before merge, fetch
+and switch to `feat/vcan-v0.5-intelligent-diagnostics`; the installation commands
+below otherwise clone the published `main` release.
 
 ## Architecture
 
@@ -86,7 +108,7 @@ assumptions. [Architecture and schema contracts](docs/architecture.md).
 
 ## Validation and real-data evidence
 
-**375 automated tests pass**, including decoding vectors, frame/CRC/stuffing,
+**424 automated tests pass**, including decoding vectors, frame/CRC/stuffing,
 arbitration, ideal common-mode cancellation, event provenance, fault evidence,
 imports, replay, engineering calculations, exports and frontend regressions.
 Ordinary CI uses small synthetic fixtures; the external KUKSA test is optional.
@@ -148,6 +170,7 @@ are inspirations, not affiliations or endorsements.
 
 | Guide | Purpose |
 | --- | --- |
+| [Intelligent diagnostics](docs/intelligent_diagnostics.md) | v0.5 algorithms, assumptions, measured comparison, benchmarks and commands |
 | [Workbench](docs/workbench.md) | Controls, teaching assumptions, FAQ/quiz and genuine screenshots |
 | [Recording workflow](docs/portfolio_recording.md) | Automated browser capture, GIF verification and asset provenance |
 | [Architecture / schema](docs/architecture.md) | Modules, interfaces and canonical vs provenance-rich models |
@@ -157,8 +180,8 @@ are inspirations, not affiliations or endorsements.
 | [Roadmap](docs/ROADMAP.md) | Evidence gates for evaluated detection, forecasting, AI orchestration and optional connected delivery |
 | [Data / artifacts](docs/data_artifacts.md) | Retention, reproducibility, backups and read-only storage audit |
 
-Next: resolve acquisition/reference evidence, validate native Windows/accessibility,
-and evaluate production detector performance before advancing beyond teaching rules.
+Next: validate regime-aware detection and nominal calibration on independently labelled
+held-out recordings, resolve physical references, and verify native Windows/accessibility.
 Keep datasets external and outputs opt-in. Audit storage without deleting evidence:
 
 ```bash

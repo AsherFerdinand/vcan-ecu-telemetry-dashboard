@@ -33,7 +33,7 @@ def verify(directory,extract=None):
         total+=len(data)
         print(f"{path.name}: {asset['width']}×{asset['height']}, {asset['frames']} frames, {elapsed/1000:.2f} s, {len(data)/1_000_000:.2f} MB")
     if (directory/'diagnostics-v050.json').exists():verify_diagnostics(directory)
-    print(f'Total GIF size: {total/1_000_000:.2f} MB; every frame decoded; hashes and timing verified.')
+    print(f'Original portfolio GIF total: {total/1_000_000:.2f} MB; every frame decoded; hashes and timing verified.')
 
 
 def verify_diagnostics(directory):

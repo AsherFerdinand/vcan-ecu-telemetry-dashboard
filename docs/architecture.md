@@ -336,3 +336,18 @@ local to the component. `workbench_style` supplies small inline card icons and
 custom surface tokens. Streamlit's native theme picker handles tables/charts/
 controls; Apply appearance synchronizes Python context/custom visuals per session.
 Both native light and dark palettes are configured in `.streamlit/config.toml`.
+
+
+## Evaluated diagnostics (v0.5)
+
+`can_lab.intelligence` now implements the previously planned candidate-detection
+stage without moving existing modules. Typed columnar signal inputs and original
+CAN frame references feed causal features, explicit rules, rolling statistics
+and an optional nominal-trained Isolation Forest. Evaluation consumes separate
+synthetic labels only after inference; report/UI layers consume structured events.
+`diagnostics_dashboard.py` adds a native workspace, while the original
+`diagnostics.py` power/dynamics calculations retain their established API.
+
+The historical maps above describe their reviewed revisions. Current v0.5
+automation/evaluation, dependency boundaries, exact event schema and limitations
+are documented in [Intelligent diagnostics](intelligent_diagnostics.md).
